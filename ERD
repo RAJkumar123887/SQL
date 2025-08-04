@@ -1,0 +1,47 @@
+This image is an Entity Relationship Diagram (ERD) for a hospital or clinic management system database. Here’s a detailed description of the components and their relationships:
+
+Tables and Their Fields:
+
+departments
+
+DEPARTMENT_ID (INT): Primary key
+NAME (VARCHAR(255)): Name of the department
+FLOOR (INT): Floor number where the department is located
+doctors
+
+DOCTOR_ID (INT): Primary key
+NAME (VARCHAR(255)): Doctor's name
+SPECIALIZATION (VARCHAR(255)): Doctor's specialization
+PHONE (BIGINT): Doctor's phone number
+DEPARTMENT_ID (INT): Foreign key referencing departments
+patients
+
+PATIENT_ID (INT): Primary key
+NAME (VARCHAR(255)): Patient's name
+GENDER (VARCHAR(10)): Patient's gender
+DOB (DATE): Date of birth
+PHONE (BIGINT): Patient's phone number
+ADDRESS (VARCHAR(255)): Patient's address
+appointments
+
+APPOINTMENT_ID (INT): Primary key
+PATIENT_ID (INT): Foreign key referencing patients
+DOCTOR_ID (INT): Foreign key referencing doctors
+APPOINTMENT_DATE (DATE): Date of appointment
+STATUS (VARCHAR(255)): Status of the appointment
+bills
+
+BILL_ID (INT): Primary key
+PATIENT_ID (INT): Foreign key referencing patients
+AMOUNT (INT): Bill amount
+BILL_DATE (DATE): Date of billing
+PAYMENT_STATUS (VARCHAR(255)): Payment status
+Relationships:
+
+departments to doctors: One-to-many (each department can have multiple doctors, but each doctor belongs to one department).
+doctors to appointments: One-to-many (each doctor can have multiple appointments).
+patients to appointments: One-to-many (each patient can have multiple appointments).
+patients to bills: One-to-many (each patient can have multiple bills).
+Summary: This ERD models a hospital system where departments contain doctors, doctors and patients are linked via appointments, and patients are billed for their appointments/treatments. The relationships are represented with connecting lines and foreign keys.
+
+Let me know if you need a breakdown of relationships, SQL scripts, or details about any specific part!
